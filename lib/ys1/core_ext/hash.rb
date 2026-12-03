@@ -24,8 +24,7 @@ class Hash
 
     Class.new do
       hash.each_key do |key|
-        name = key.to_s.gsub(/\s+/, "_")
-        attr_accessor name.to_sym
+        attr_accessor key.to_s.gsub(/\s+/, "_").to_sym
       end
 
       define_method(:initialize) do
