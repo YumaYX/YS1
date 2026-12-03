@@ -23,15 +23,10 @@ class Hash
     hash = dup
 
     Class.new do
-      hash.each_key do |key|
-        attr_accessor key.to_s.gsub(/\s+/, "_").to_sym
-      end
+      hash.each_key { |key| attr_accessor key.to_s.gsub(/\s+/, "_").to_sym }
 
       define_method(:initialize) do
-        hash.each do |key, value|
-          name = key.to_s.gsub(/\s+/, "_")
-          instance_variable_set("@#{name}", value)
-        end
+        hash.each { |key, value| instance_variable_set("@#{key.to_s.gsub(/\s+/, '_')}", value) }
       end
     end
   end
