@@ -26,7 +26,7 @@ class Hash
       hash.each_key { |key| attr_accessor key.to_s.gsub(/\s+/, "_").to_sym }
 
       define_method(:initialize) do
-        hash.each { |key, value| instance_variable_set("@#{key.to_s.gsub(/\s+/, '_')}", value) }
+        hash.each { |key, value| instance_variable_set("@#{key.to_s.gsub(/\s+/, "_")}", value) }
       end
     end
   end
