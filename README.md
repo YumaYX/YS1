@@ -75,11 +75,11 @@ YS1::IP.netmask(24)
 ruby_info = { "version" => "4.0.0", "release_date" => "2025-12-25" }
 #=> {"version" => "4.0.0", "release_date" => "2025-12-25"}
 
-ruby_info.to_anon_class.new
-#=> 
-##<#<Class:0x0000000123f0a518>:0x0000000126893d80
-# @release_date="2025-12-25",
-# @version="4.0.0">
+obj = ruby_info.to_anon_class.new
+obj.version
+#=> "4.0.0"
+obj.release_date
+#=> "2025-12-25"
 ```
 
 - `gem install`: `ruby -rys1 -e 'p YS1::VERSION'`
