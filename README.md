@@ -85,6 +85,13 @@ obj.release_date
 - `gem install`: `ruby -rys1 -e 'p YS1::VERSION'`
 - `bundle install`: `bundle exec ruby -rys1 -e 'p YS1::VERSION'`
 
+## Branches
+
+- `workshop`: development and integration branch. Pushing here runs CI (RuboCop plus Linux/Windows tests). Pull requests should target `workshop`.
+- `master`: stable branch. When CI on `workshop` passes, it is automatically merged into `master` (`--no-ff`). Use `master` for installation.
+
+See [`.github/workflows/README.md`](.github/workflows/README.md) for the full CI/CD pipeline.
+
 ## Contributing
 
 Bug reports and pull requests are welcome on GitHub at https://github.com/YumaYX/ys1.
