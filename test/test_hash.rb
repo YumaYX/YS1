@@ -27,4 +27,63 @@ class TestYS1Hash < Minitest::Test
 
     assert_equal("ver. 4.0.0", klass.new.new_method)
   end
+
+  # Test normalizing a key with a single space
+  def test_to_anon_class_key_with_space
+    instance = { "first name" => "Alice" }.to_anon_class.new
+
+    assert_equal("Alice", instance.first_name)
+    assert_equal("Alice", instance.instance_variable_get(:@first_name))
+  end
+
+  # Test normalizing a key with multiple consecutive spaces
+  def test_to_anon_class_key_with_multiple_spaces
+    instance = { "first  name" => "Alice" }.to_anon_class.new
+
+    assert_equal("Alice", instance.first_name)
+  end
+
+  # Test normalizing a key with a tab
+  def test_to_anon_class_key_with_tab
+    instance = { "first\tname" => "Alice" }.to_anon_class.new
+
+    assert_equal("Alice", instance.first_name)
+  end
+
+  # Test normalizing a key with a newline
+  def test_to_anon_class_key_with_newline
+    instance = { "first\nname" => "Alice" }.to_anon_class.new
+
+    assert_equal("Alice", instance.first_name)
+  end
+
+  # Test normalizing a key with mixed whitespace
+  def test_to_anon_class_key_with_mixed_whitespace
+    instance = { "first \t\n name" => "Alice" }.to_anon_class.new
+
+    assert_equal("Alice", instance.first_name)
+  end
+
+  # Test normalizing a key with leading and trailing whitespace
+  def test_to_anon_class_key_with_leading_and_trailing_whitespace
+    instance = { " name " => "Alice" }.to_anon_class.new
+
+    assert_equal("Alice", instance.send(:_name_))
+    assert_equal("Alice", instance.instance_variable_get(:@_name_))
+  end
+
+  # Test normalizing a symbol key with a space
+  def test_to_anon_class_symbol_key_with_space
+    instance = { "first name": "Alice" }.to_anon_class.new
+
+    assert_equal("Alice", instance.first_name)
+  end
+
+  # Test writing through the normalized accessor
+  def test_to_anon_class_key_with_space_writer
+    instance = { "first name" => "Alice" }.to_anon_class.new
+    instance.first_name = "Bob"
+
+    assert_equal("Bob", instance.first_name)
+  end
 end
