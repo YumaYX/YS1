@@ -20,13 +20,13 @@ YS1 is an indispensable toolkit and concept designed to be both convenient and u
 ### A gem Installation
 
 ```sh
-git clone https://github.com/YumaYX/YS1.git && cd YS1 && gem build ys1.gemspec && gem install ys1*.gem --local
+git clone -b master https://github.com/YumaYX/YS1.git && cd YS1 && gem build ys1.gemspec && gem install ys1*.gem --local
 ```
 
 or
 
 ```sh
-git clone https://github.com/YumaYX/YS1.git && cd YS1 && bundle install && bundle exec rake install:local
+git clone -b master https://github.com/YumaYX/YS1.git && cd YS1 && bundle install && bundle exec rake install:local
 ```
 
 gem: Installs and manages gems globally or per Ruby version, handling only runtime dependencies from the gemspec and ignoring development dependencies.
@@ -37,7 +37,7 @@ gem: Installs and manages gems globally or per Ruby version, handling only runti
 cat <<'GEMFILEEOF' >> Gemfile
 # frozen_string_literal: true
 source "https://rubygems.org"
-gem 'ys1', git: 'https://github.com/YumaYX/YS1.git'
+gem 'ys1', git: 'https://github.com/YumaYX/YS1.git', branch: 'master'
 GEMFILEEOF
 
 bundle install
@@ -75,11 +75,11 @@ YS1::IP.netmask(24)
 ruby_info = { "version" => "4.0.0", "release_date" => "2025-12-25" }
 #=> {"version" => "4.0.0", "release_date" => "2025-12-25"}
 
-ruby_info.to_anon_class.new
-#=> 
-##<#<Class:0x0000000123f0a518>:0x0000000126893d80
-# @release_date="2025-12-25",
-# @version="4.0.0">
+obj = ruby_info.to_anon_class.new
+obj.version
+#=> "4.0.0"
+obj.release_date
+#=> "2025-12-25"
 ```
 
 - `gem install`: `ruby -rys1 -e 'p YS1::VERSION'`
