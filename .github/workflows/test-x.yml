@@ -4,18 +4,21 @@ on:
     workflows: ["Run RuboCop"]
     types:
       - completed
+permissions:
+  contents: read
 jobs:
   testwin:
-    runs-on: ${{ matrix. os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
     strategy:
       fail-fast: true
       matrix:
         os: [windows-latest]
         ruby: [4.0]
-    env:
-      BUNDLE_GEMFILE: ${{ matrix.gemfile }}
     steps:
     - uses: actions/checkout@v5
+      with:
+        ref: ${{ github.event.workflow_run.head_sha }}
     - uses: ruby/setup-ruby@v1
       with:
         ruby-version: ${{ matrix.ruby }}
