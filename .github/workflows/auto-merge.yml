@@ -6,12 +6,17 @@ on:
     types:
       - completed
 
+concurrency:
+  group: merge-master
+  cancel-in-progress: false
+
 jobs:
   merge:
     if: >
       github.event.workflow_run.conclusion == 'success' &&
       github.event.workflow_run.head_branch == 'workshop'
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     permissions:
       contents: write
 
@@ -28,8 +33,14 @@ jobs:
           git config user.email "github-actions@github.com"
 
       - name: Merge workshop into master
+        env:
+          TESTED_SHA: ${{ github.event.workflow_run.head_sha }}
         run: |
           git fetch origin workshop
+          if [ "$(git rev-parse origin/workshop)" != "$TESTED_SHA" ]; then
+            echo "workshop moved since tests; skipping merge"
+            exit 0
+          fi
           git merge origin/workshop --no-ff -m "Auto merge workshop into master"
 
       - name: Push changes
