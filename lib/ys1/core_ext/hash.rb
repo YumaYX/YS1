@@ -20,13 +20,13 @@ class Hash
   #   obj.age  #=> 30
   #
   def to_anon_class
-    hash = self
+    hash = dup
 
     Class.new do
-      hash.each_key { |key| attr_accessor key }
+      hash.each_key { |key| attr_accessor key.to_s.gsub(/\s+/, "_").to_sym }
 
       define_method(:initialize) do
-        hash.each { |key, value| instance_variable_set("@#{key}", value) }
+        hash.each { |key, value| instance_variable_set("@#{key.to_s.gsub(/\s+/, "_")}", value) }
       end
     end
   end
