@@ -90,7 +90,7 @@ obj.release_date
 - `workshop`: development and integration branch. Pushing here runs CI (RuboCop plus Linux/Windows tests). Pull requests should target `workshop`.
 - `master`: stable branch. When CI on `workshop` passes, it is automatically merged into `master` (`--no-ff`). Use `master` for installation.
 
-See [`.github/workflows/README.md`](.github/workflows/README.md) for the full CI/CD pipeline.
+See [`.github/workflows/README.md`](https://github.com/YumaYX/YS1/blob/master/.github/workflows/README.md) for the full CI/CD pipeline.
 
 ## Contributing
 
